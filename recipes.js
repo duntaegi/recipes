@@ -10,6 +10,7 @@ const CATS = [
   {id:'soup', ko:'국·찌개·카레', ja:'スープ・鍋・カレー'},
   {id:'side', ko:'반찬·사이드',  ja:'おかず・副菜'},
   {id:'sweet',ko:'간식·음료',    ja:'おやつ・ドリンク'},
+  {id:'etc',  ko:'기타',        ja:'その他'},
 ];
 
 const RECIPES = [
