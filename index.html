@@ -462,7 +462,7 @@ textarea.e-in{height:auto;min-height:44px;padding:10px 12px;line-height:1.45;res
 
 <script src="recipes.js"></script>
 <script>
-const APP_VER='v9';
+const APP_VER='v10';
 document.getElementById('ver').textContent=APP_VER;
 
 /* ───────── 언어 */
@@ -595,7 +595,7 @@ function mainParts(r){
 }
 const fmtExact=v=>String(Math.round(v*100)/100);
 function amountFor(r,raw,k){
-  const a=(R_(r).ing[raw].split('|')[1])||'';
+  const a=normMeasure((R_(r).ing[raw].split('|')[1])||'');
   const mp=mainParts(r);
   if(mp&&mp.mi===raw){if(Math.abs(k-1)<1e-9)return a;const v=mp.base*k;return mp.pre+(v<1?fmtF(v):fmtExact(v))+scaleText(mp.suf,k,RE_AMT)}
   return scaleText(a,k,RE_AMT);
@@ -603,7 +603,21 @@ function amountFor(r,raw,k){
 
 /* ───────── 공통 */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hl=s=>esc(s).replace(/((?:大さじ|小さじ)\s?[\d./~]+(?:\s?[~〜]\s?(?:大さじ|小さじ)?\s?[\d./]+)?|\d+(?:\.\d+)?(?:\s?~\s?\d+(?:\.\d+)?)?\s?(?:ml|g|분|초|°C|cm|分|秒)(?![a-zA-Z]))/g,'<span class="q">$1</span>');
+// 계량 표기 정리: 大さじ（1）→大さじ1, 전각 숫자→반각, ｍｌ→ml (화면에 보일 때 + 저장할 때)
+const normMeasure=s=>String(s||'')
+  .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+  .replace(/（/g,'(').replace(/）/g,')').replace(/／/g,'/').replace(/[～〜]/g,'~').replace(/．/g,'.')
+  .replace(/ｍ[ｌＬ]|mL|ML/g,'ml').replace(/ｇ/g,'g').replace(/ｃｃ/g,'cc')
+  .replace(/(大さじ|小さじ)\s*\(\s*([\d./~]+)\s*\)/g,'$1$2')
+  .replace(/(大さじ|小さじ)\s+(?=\d)/g,'$1');
+// 저장할 때만: 큰술/작은술/오오사지/코사지 → 大さじ/小さじ
+const NUMR='(\\d+(?:\\.\\d+)?(?:\\/\\d+)?(?:\\s?~\\s?\\d+(?:\\.\\d+)?(?:\\/\\d+)?)?)';
+const normUnits=s=>normMeasure(s)
+  .replace(new RegExp(NUMR+'\\s*(?:큰술|큰 술|오오사지|대사지|Tbsp|tbsp|TBSP)','g'),'大さじ$1')
+  .replace(new RegExp(NUMR+'\\s*(?:작은술|작은 술|티스푼|코사지|고사지|tsp|TSP)','g'),'小さじ$1')
+  .replace(/(?:오오사지|대사지)\s*(\d)/g,'大さじ$1').replace(/(?:코사지|고사지)\s*(\d)/g,'小さじ$1')
+  .replace(/(大さじ|小さじ)0?\.(5|25|75|33?|67?|7)(?!\d)/g,(m,u,d)=>u+({'5':'1/2','25':'1/4','75':'3/4','3':'1/3','33':'1/3','6':'2/3','67':'2/3','7':'2/3'}[d]));
+const hl=s=>esc(normMeasure(s)).replace(/((?:大さじ|小さじ)\s?[\d./~]+(?:\s?~\s?(?:大さじ|小さじ)?\s?[\d./]+)?|\d+(?:\.\d+)?(?:\/\d+)?(?:\s?~\s?\d+(?:\.\d+)?)?\s?(?:ml|cc|kg|g|L|컵|カップ|분|초|°C|cm|分|秒)(?![a-zA-Z]))/g,'<span class="q">$1</span>');
 const CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
 const realCount=arr=>arr.filter(x=>!x.startsWith('#')).length;
 function progress(r){
@@ -794,7 +808,7 @@ function stepsHTML(r){
   R_(r).steps.forEach(line=>{
     if(line.startsWith('#')){out+=`<div class="grp">${esc(line.slice(1))}</div>`;return}
     const idx=n++;
-    out+=`<button class="row" data-k="s" data-n="${idx}"><span class="num"><b>${idx+1}</b>${CHECK}</span><span class="tx"><span class="nm"><span class="lt">${hl(scaleText(line,k,RE_STEP))}</span></span></span></button>`;
+    out+=`<button class="row" data-k="s" data-n="${idx}"><span class="num"><b>${idx+1}</b>${CHECK}</span><span class="tx"><span class="nm"><span class="lt">${hl(scaleText(normMeasure(line),k,RE_STEP))}</span></span></span></button>`;
   });
   return out;
 }
@@ -807,7 +821,7 @@ function tipsHTML(r){
     out+=`<div class="mbox"><div class="mt">${esc(t.t)}</div>`;
     const table=t.l.every(x=>x.includes('|'));
     t.l.forEach((x,i)=>{
-      if(table){const[a,b]=x.split('|');out+=`<div class="mrow"><span>${esc(a)}</span><span class="a">${esc(scaleText(b,k,RE_AMT))}</span></div>`}
+      if(table){const[a,b]=x.split('|');out+=`<div class="mrow"><span>${esc(a)}</span><span class="a">${esc(scaleText(normMeasure(b),k,RE_AMT))}</span></div>`}
       else out+=`<div class="mrow"><span class="i">${i+1}</span><span>${hl(x)}</span></div>`;
     });
     out+='</div>';
@@ -1063,12 +1077,12 @@ function saveEditor(){
   const other=lang==='ko'?'ja':'ko';
   const title=(ed.title||'').trim();
   if(!title){showToast(L().needTitle);ebody.querySelector('[data-f=title]').focus();return}
-  const strip=s=>(s||'').replace(/[|｜]/g,'/').trim();
+  const strip=s=>normUnits((s||'').replace(/[|｜]/g,'/')).trim();
   const ingRows=ed.ing.filter(x=>strip(x.n)||strip(x.a));
   const ing=ingRows.map(x=>x.h?'#'+strip(x.n):strip(x.n)+'|'+strip(x.a));
   let main=ingRows.findIndex(x=>x.m&&!x.h);
-  const steps=ed.steps.filter(x=>(x.t||'').trim()).map(x=>(x.h?'#':'')+x.t.trim().replace(/\s*\n\s*/g,' '));
-  const tips=ed.tips.map(textToTip).filter(Boolean);
+  const steps=ed.steps.filter(x=>(x.t||'').trim()).map(x=>(x.h?'#':'')+normUnits(x.t.trim().replace(/\s*\n\s*/g,' ')));
+  const tips=ed.tips.map(t=>textToTip((t||'').split('\n').map(normUnits).join('\n'))).filter(Boolean);
   const data={title,sub:(ed.sub||'').trim(),ing,steps,tips,main};
   const emoji=(ed.emoji||'').trim()||'🍽️';
   let id=ed.id, before=null, prev=null, needTr=true;
