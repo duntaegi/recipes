@@ -46,8 +46,13 @@ input,textarea,select{font:inherit;color:inherit}
   background:transparent;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s,box-shadow .2s;pointer-events:none}
 .stickybar>*{pointer-events:auto}
 .stickybar.stuck{background:color-mix(in srgb,var(--bg) 86%,transparent);
-  -webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);
-  border-bottom-color:var(--line);box-shadow:0 6px 18px rgba(60,40,20,.06)}
+  -webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+/* 아래 경계: 선 대신 점점 옅어지는 흐림 */
+.stickybar::after{content:'';position:absolute;left:0;right:0;top:100%;height:28px;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 0%,transparent));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.stickybar.stuck::after{opacity:1}
 .sb-row{display:flex;align-items:center;gap:10px}
 .sb-row .search{flex:1;margin-top:0;min-width:0}
 .sb-row .menu-btn{margin-left:0;flex:none}
@@ -477,7 +482,7 @@ textarea.e-in{height:auto;min-height:44px;padding:10px 12px;line-height:1.45;res
 
 <script src="recipes.js"></script>
 <script>
-const APP_VER='v11';
+const APP_VER='v12';
 document.getElementById('ver').textContent=APP_VER;
 
 /* ───────── 언어 */
