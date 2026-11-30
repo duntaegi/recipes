@@ -319,6 +319,8 @@ h1{font-size:32px;line-height:1.15;margin:0;letter-spacing:-.5px;font-weight:800
   .es-panel,.dr-panel{transition:none}
 }
 
+.hero .mt{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
 /* 레시피 추가 버튼 */
 .fab{position:fixed;right:max(18px,calc((100vw - 720px)/2 + 18px));bottom:calc(20px + env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;gap:6px;
   background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:13px 20px 13px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(224,98,59,.35)}
@@ -460,7 +462,7 @@ textarea.e-in{height:auto;min-height:44px;padding:10px 12px;line-height:1.45;res
 
 <script src="recipes.js"></script>
 <script>
-const APP_VER='v7';
+const APP_VER='v8';
 document.getElementById('ver').textContent=APP_VER;
 
 /* ───────── 언어 */
@@ -480,7 +482,7 @@ const T={
       langNote:'지금은 한국어 내용만 바뀌어요.<br>일본어 화면은 그대로예요.',baseNote:'분량은 원래 기준으로 적어요.<br>기준 재료를 늘리면 나머지도 같이 바뀌어요.',
       delRecipe:'이 레시피 삭제',delRecipeAsk:'이 레시피를 지울까요? 사진도 같이 지워져요.',revert:'원래 레시피로 되돌리기',revertAsk:'고친 내용을 버리고 원래 레시피로 돌릴까요?',
       needTitle:'요리 이름을 적어 주세요',savedR:'저장했어요',deletedR:'레시피를 지웠어요',revertedR:'원래 레시피로 돌렸어요',discardAsk:'저장하지 않고 나갈까요?',
-      ok:'확인',menu:'메뉴',catAdd:'＋ 분류 추가',catAddTitle:'새 분류 이름을 적어 주세요',catAddPh:'예: 일본 가정식',catDelAsk:n=>`'${n}' 분류를 지울까요?\n이 분류의 레시피는 '기타'로 옮겨져요.`,emojiTitle:'아이콘 고르기',EG:['요리','면·밥','국·찌개','고기·해산물','채소·과일','빵·간식','음료'],langLbl:'언어',req:'요청 레시피',reqSub:'먹고 싶은 요리를 적어 두는 곳',reqPh:'먹고 싶은 걸 적어 주세요\n(예: 오늘은 톤지루 먹고 싶어)',reqSend:'요청하기',reqOpen:'요청',reqDoneH:'만들었어요',reqEmpty:'아직 요청이 없어요',reqDelAsk:'이 요청을 지울까요?',reqSent:'요청을 남겼어요',
+      ok:'확인',mtTag:'🌐 자동 번역',trDone:'일본어도 자동으로 바꿨어요',trFail:'번역은 인터넷이 연결되면 다시 할게요',menu:'메뉴',catAdd:'＋ 분류 추가',catAddTitle:'새 분류 이름을 적어 주세요',catAddPh:'예: 일본 가정식',catDelAsk:n=>`'${n}' 분류를 지울까요?\n이 분류의 레시피는 '기타'로 옮겨져요.`,emojiTitle:'아이콘 고르기',EG:['요리','면·밥','국·찌개','고기·해산물','채소·과일','빵·간식','음료'],langLbl:'언어',req:'요청 레시피',reqSub:'먹고 싶은 요리를 적어 두는 곳',reqPh:'먹고 싶은 걸 적어 주세요\n(예: 오늘은 톤지루 먹고 싶어)',reqSend:'요청하기',reqOpen:'요청',reqDoneH:'만들었어요',reqEmpty:'아직 요청이 없어요',reqDelAsk:'이 요청을 지울까요?',reqSent:'요청을 남겼어요',
       syncLbl:'기기 연결 (실시간 동기화)',syncOffSt:'연결 안 됨',syncOnSt:'연결됨 · 실시간 동기화 중',syncConnecting:'연결 중…',
       syncOffDesc:'두 폰을 같은 코드로 연결하면<br>레시피·편집·체크·사진·요청이<br>실시간으로 같이 바뀌어요.',
       syncNew:'새 연결 코드 만들기',syncJoinLbl:'다른 폰에서 받은 코드가 있으면',syncCodePh:'코드 20자리 붙여넣기',syncJoin:'이 코드로 연결',
@@ -501,7 +503,7 @@ const T={
       langNote:'いまは日本語の内容だけが変わります。<br>韓国語の画面はそのままです。',baseNote:'分量は元の量で書きます。<br>基準の材料を増やすと、ほかも一緒に変わります。',
       delRecipe:'このレシピを削除',delRecipeAsk:'このレシピを削除しますか？写真も一緒に消えます。',revert:'元のレシピに戻す',revertAsk:'編集した内容を捨てて、元のレシピに戻しますか？',
       needTitle:'料理名を入力してください',savedR:'保存しました',deletedR:'レシピを削除しました',revertedR:'元のレシピに戻しました',discardAsk:'保存せずに戻りますか？',
-      ok:'OK',menu:'メニュー',catAdd:'＋ カテゴリー追加',catAddTitle:'新しいカテゴリー名を入力',catAddPh:'例: 和食',catDelAsk:n=>`「${n}」を削除しますか？\nこのカテゴリーのレシピは「その他」に移ります。`,emojiTitle:'アイコンを選ぶ',EG:['料理','麺・ご飯','汁物・鍋','肉・魚介','野菜・果物','パン・おやつ','ドリンク'],langLbl:'言語',req:'リクエスト',reqSub:'食べたい料理を書いておくところ',reqPh:'食べたいものを書いてね\n(例: 今日は豚汁が食べたい)',reqSend:'リクエストする',reqOpen:'リクエスト',reqDoneH:'作ったよ',reqEmpty:'まだリクエストはありません',reqDelAsk:'このリクエストを削除しますか？',reqSent:'リクエストしました',
+      ok:'OK',mtTag:'🌐 自動翻訳',trDone:'韓国語も自動で更新しました',trFail:'翻訳はネットにつながったら再試行します',menu:'メニュー',catAdd:'＋ カテゴリー追加',catAddTitle:'新しいカテゴリー名を入力',catAddPh:'例: 和食',catDelAsk:n=>`「${n}」を削除しますか？\nこのカテゴリーのレシピは「その他」に移ります。`,emojiTitle:'アイコンを選ぶ',EG:['料理','麺・ご飯','汁物・鍋','肉・魚介','野菜・果物','パン・おやつ','ドリンク'],langLbl:'言語',req:'リクエスト',reqSub:'食べたい料理を書いておくところ',reqPh:'食べたいものを書いてね\n(例: 今日は豚汁が食べたい)',reqSend:'リクエストする',reqOpen:'リクエスト',reqDoneH:'作ったよ',reqEmpty:'まだリクエストはありません',reqDelAsk:'このリクエストを削除しますか？',reqSent:'リクエストしました',
       syncLbl:'デバイス連携 (リアルタイム同期)',syncOffSt:'未連携',syncOnSt:'連携中 · リアルタイム同期',syncConnecting:'接続中…',
       syncOffDesc:'2台のスマホを同じコードで連携すると、<br>レシピ・編集・チェック・写真・リクエストが<br>リアルタイムで同じになります。',
       syncNew:'新しい連携コードを作る',syncJoinLbl:'もう1台からもらったコードがあれば',syncCodePh:'20文字のコードを貼り付け',syncJoin:'このコードで連携',
@@ -535,7 +537,7 @@ function buildAll(){
     return {id:b.id,builtin:true,cat:e.cat||b.cat,emoji:e.emoji||b.emoji,main:b.main,
       ko:e.ko||b.ko,ja:e.ja||b.ja,edited:!!(e.ko||e.ja||e.cat||e.emoji)};
   });
-  for(const c of user.custom)ALL.push({id:c.id,builtin:false,cat:c.cat,emoji:c.emoji||'🍽️',ko:c.data,ja:c.data});
+  for(const c of user.custom)ALL.push({id:c.id,builtin:false,cat:c.cat,emoji:c.emoji||'🍽️',ko:c.ko||c.data||c.ja,ja:c.ja||c.data||c.ko});
 }
 buildAll();
 const findR=id=>ALL.find(x=>x.id===id);
@@ -835,7 +837,7 @@ function renderDetail(){
     <div class="hero">
       <div class="big" id="heroPic">${heroInner(r)}</div>
       <h2>${esc(d.title)}</h2>
-      ${d.sub?`<div class="s">${esc(d.sub)}</div>`:''}
+      ${d.sub?`<div class="s">${esc(d.sub)}</div>`:''}${d.mt?`<div class="mt">${L().mtTag}</div>`:''}
       <div class="prog"><i id="pbar"></i></div>
       <div class="prog-t" id="ptext"></div>
     </div>
@@ -1058,6 +1060,7 @@ ebody.addEventListener('click',async e=>{
   }
 });
 function saveEditor(){
+  const other=lang==='ko'?'ja':'ko';
   const title=(ed.title||'').trim();
   if(!title){showToast(L().needTitle);ebody.querySelector('[data-f=title]').focus();return}
   const strip=s=>(s||'').replace(/[|｜]/g,'/').trim();
@@ -1068,18 +1071,21 @@ function saveEditor(){
   const tips=ed.tips.map(textToTip).filter(Boolean);
   const data={title,sub:(ed.sub||'').trim(),ing,steps,tips,main};
   const emoji=(ed.emoji||'').trim()||'🍽️';
-  let id=ed.id, before=null;
+  let id=ed.id, before=null, prev=null, needTr=true;
   if(ed.isNew){
-    id='u'+Date.now();user.custom.push({id,cat:ed.cat,emoji,data,ts:Date.now()});
+    id='u'+Date.now();user.custom.push({id,cat:ed.cat,emoji,[lang]:data,data,ts:Date.now()});
   }else if(!ed.builtin){
-    const c=user.custom.find(x=>x.id===id);before=c.data;c.data=data;c.cat=ed.cat;c.emoji=emoji;
+    const c=user.custom.find(x=>x.id===id);before=c[lang]||c.data;
+    prev={S:before,T:c[other]};
+    c[lang]=data;c.data=c.ko||data;c.cat=ed.cat;c.emoji=emoji;
   }else{
     const b=RECIPES.find(x=>x.id===id),r=findR(id);before=R_(r);
+    prev={S:before,T:r[other]};
     const e=user.edits[id]||{};
     const orig=b[lang];
     const origMain=b.main!==undefined?b.main:firstNumeric(orig.ing);
     const same=JSON.stringify({...orig,main:origMain})===JSON.stringify(data);
-    if(same)delete e[lang];else e[lang]=data;
+    if(same){delete e[lang];if(e[other]&&e[other].mt)delete e[other];needTr=false}else e[lang]=data;
     if(ed.cat!==b.cat)e.cat=ed.cat;else delete e.cat;
     if(emoji!==b.emoji)e.emoji=emoji;else delete e.emoji;
     if(Object.keys(e).length)user.edits[id]=e;else delete user.edits[id];
@@ -1091,7 +1097,132 @@ function saveEditor(){
   saveUser();SYNC.pushR(id);buildAll();ed.dirty=false;
   showToast(L().savedR);
   location.replace('#/r/'+id);
+  if(needTr)autoTranslate(id,lang,prev).then(ok=>showToast(ok?L().trDone:L().trFail));
 }
+
+/* ───────── 자동 번역 (한↔일, 바뀐 줄만) */
+const GLOSS=[['맛술','みりん'],['미림','みりん'],['요리주','料理酒'],['청주','酒'],['사케','日本酒'],['진간장','しょうゆ'],['국간장','薄口しょうゆ'],['간장','しょうゆ'],
+ ['혼츠유','本つゆ'],['츠유','つゆ'],['고춧가루','粉唐辛子'],['고추장','コチュジャン'],['된장','味噌'],['다진 마늘','にんにく(みじん切り)'],['마늘','にんにく'],['간 생강','おろし生姜'],['생강','生姜'],
+ ['참기름','ごま油'],['들기름','えごま油'],['들깨가루','えごま粉'],['식용유','サラダ油'],['올리브유','オリーブオイル'],['대파','長ねぎ'],['쪽파','小ねぎ'],['청양고추','青唐辛子'],
+ ['올리고당','オリゴ糖'],['물엿','水あめ'],['설탕','砂糖'],['굴소스','オイスターソース'],['돈가스소스','とんかつソース'],['우스터소스','ウスターソース'],['케첩','ケチャップ'],['마요네즈','マヨネーズ'],
+ ['카타쿠리코','片栗粉'],['전분','片栗粉'],['박력분','薄力粉'],['부타로스','豚ロース'],['부타바라','豚バラ'],['코마키레','こま切れ'],['목살','豚肩ロース'],['아이비키니쿠','合いびき肉'],['히키니쿠','ひき肉'],
+ ['사사미','ささみ'],['닭다리살','鶏もも肉'],['미스지','ミスジ'],['스페어립','スペアリブ'],['소세지','ソーセージ'],['양파','玉ねぎ'],['양배추','キャベツ'],['감자','じゃがいも'],['당근','にんじん'],
+ ['피망','ピーマン'],['파프리카','パプリカ'],['에린기','エリンギ'],['시이타케','しいたけ'],['우엉','ごぼう'],['두부','豆腐'],['김치','キムチ'],['낫토','納豆'],['멸치액젓','イワシエキス'],['멸치 육수','いりこだし'],
+ ['통깨','いりごま'],['후추','こしょう'],['소금','塩'],['버터','バター'],['약간','少々'],['적당량','適量'],['넉넉히','たっぷり'],['중약불','中弱火'],['중불','中火'],['약불','弱火'],['센 불','強火'],
+ ['톤지루','豚汁'],['된장국','味噌汁'],['된장찌개','テンジャンチゲ'],['김치찌개','キムチチゲ'],['순두부찌개','スンドゥブチゲ'],['찌개','チゲ'],['제육볶음','ジェユクポックム'],['불고기','プルコギ'],['불백','プルベク'],['찜닭','タッチム'],['떡볶이','トッポッキ'],['비빔밥','ビビンバ'],['잡채','チャプチェ'],['김밥','キンパ'],['청국장','チョングクチャン'],['나폴리탄','ナポリタン'],['쇼가야키','生姜焼き'],['가라아게','唐揚げ'],['함바그','ハンバーグ'],['돈지루','豚汁'],['타지 않게','焦げないように'],['두르고','ひいて'],['두른다','回し入れる'],['둘러 붓는다','回し入れる'],['끼얹는다','かける'],['버무린다','あえる'],['재운다','漬ける'],['베이크·로스트','ベイク・ロースト'],['크리스프','クリスプ'],['브라이트','ブライト'],['면수','茹で汁'],['파스타면','パスタ']];
+const GL_KO=[...GLOSS].sort((a,b)=>b[0].length-a[0].length);
+const REV_PREF={'みりん':'미림','しょうゆ':'간장','片栗粉':'카타쿠리코'};
+const GL_VERB=new Set(['\ud0c0\uc9c0 \uc54a\uac8c','\ub450\ub974\uace0','\ub450\ub978\ub2e4','\ub458\ub7ec \ubd93\ub294\ub2e4','\ub07c\uc5b9\ub294\ub2e4','\ubc84\ubb34\ub9b0\ub2e4','\uc7ac\uc6b4\ub2e4']);
+const GL_JA=(()=>{const m=new Map();for(const [k,j] of GLOSS)if(!GL_VERB.has(k)&&!m.has(j))m.set(j,REV_PREF[j]||k);return [...m].sort((a,b)=>b[0].length-a[0].length)})();
+const HANGUL=/[\uac00-\ud7a3]/, JPCH=/[\u3040-\u30fa\u30fc-\u30ff\u4e00-\u9fff]/;
+const UNIT_KJ={'개':'個','모':'丁','쪽':'片','알':'かけ','대':'本','장':'枚','팩':'パック','컵':'カップ','덩어리':'かたまり','조각':'かけ','스쿱':'スクープ','국자':'お玉','방울':'滴','줌':'つかみ'};
+const UNIT_JK={'個':'개','丁':'모','片':'쪽','本':'대','枚':'장','パック':'팩','カップ':'컵','かたまり':'덩어리','かけ':'조각','スクープ':'스쿱','お玉':'국자','滴':'방울','つかみ':'줌'};
+const NUMU=u=>new RegExp('(\\d[\\d./~]*)\\s*('+Object.keys(u).sort((a,b)=>b.length-a.length).join('|')+')','g');
+const RE_UKJ=NUMU(UNIT_KJ),RE_UJK=NUMU(UNIT_JK);
+const repAll=(s,list)=>{for(const [a,b] of list)s=s.split(a).join(b);
+  return list===GL_KO?s.replace(RE_UKJ,(m,n,u)=>n+UNIT_KJ[u]):list===GL_JA?s.replace(RE_UJK,(m,n,u)=>n+UNIT_JK[u]):s};
+async function gtxBatch(list,sl,tl){ // 여러 줄을 한 번에 번역 (요청 수를 최소로)
+  const res=new Map(),chunks=[];let cur=[],len=0;
+  for(const t of list){if(len+t.length>3000&&cur.length){chunks.push(cur);cur=[];len=0}cur.push(t);len+=t.length+1}
+  if(cur.length)chunks.push(cur);
+  const call=async q=>{
+    const r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=${sl}&tl=${tl}`,
+      {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'q='+encodeURIComponent(q)});
+    if(!r.ok)throw new Error('translate '+r.status);
+    const d=await r.json();return d[0].map(x=>x[0]).join('');
+  };
+  for(const c of chunks){
+    const out=(await call(c.join('\n'))).split('\n');
+    if(out.length===c.length)c.forEach((t,i)=>res.set(t,out[i].trim()));
+    else for(const t of c)res.set(t,(await call(t)).trim()); // 줄 수가 어긋나면 한 줄씩
+  }
+  return res;
+}
+function pairMap(pairs,key){ // 예전 [원문 줄 → 번역 줄] (줄 수가 같은 짝만)
+  const m=new Map();
+  for(const [S,T] of pairs){const a=S&&S[key],b=T&&T[key];
+    if(a&&b&&a.length===b.length)a.forEach((x,i)=>{const k=typeof x==='string'?x:JSON.stringify(x);if(!m.has(k))m.set(k,b[i])})}
+  return m;
+}
+async function translateData(d,from,to,pairs){
+  const mI=pairMap(pairs,'ing'),mS=pairMap(pairs,'steps'),mT=pairMap(pairs,'tips');
+  const same=k=>{for(const [S,T] of pairs)if(S&&T&&S[k]===d[k])return T[k];return null};
+  // 한→일: 요리 용어를 먼저 일본어로 바꿔 넣고 번역
+  // 일→한: 용어 자리에 표시(ⓐ…)를 넣고 번역한 뒤 한국어 용어로 되돌림 (섞인 글은 구글이 엉뚱하게 번역해서)
+  const MARKS=[...'ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ'],mk=new Map(),back=new Map();
+  const markOf=(j,k)=>{let m=mk.get(j);if(!m&&mk.size<MARKS.length){m=MARKS[mk.size];mk.set(j,m);back.set(m,k)}return m};
+  const JA_EXTRA=[['ひいて','두르고 '],['回しかける','두른다'],['回し入れる','둘러 넣는다'],['大さじ','大さじ'],['小さじ','小さじ']];
+  const markJa=t=>{
+    for(const [j,k] of [...GL_JA,...JA_EXTRA])if(t.includes(j)){const m=markOf(j,k);if(m)t=t.split(j).join(m)}
+    return t.replace(RE_UJK,(x,n,u)=>{const m=markOf('#'+u,UNIT_JK[u]);return m?n+m:x});
+  };
+  const PART={'을':1,'를':0,'이':1,'가':0,'은':1,'는':0,'과':1,'와':0};
+  const PAIR={'을':'를','를':'을','이':'가','가':'이','은':'는','는':'은','과':'와','와':'과'};
+  const fixKo=t=>{
+    for(const [m,k] of back){
+      const c=k.charCodeAt(k.length-1),bat=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0;
+      t=t.split(m).join(k);
+      t=t.split(k).map((seg,i)=>{if(!i)return seg;const p=seg[0];
+        if(p in PART&&!/[가-힣]/.test(seg[1]||'')&&!!PART[p]!==bat)return PAIR[p]+seg.slice(1);return seg}).join(k);
+    }
+    return convUnits(t).replace(/([가-힣])(大さじ|小さじ)/g,'$1 $2').replace(/ {2,}/g,' ').trim();
+  };
+  const prep=s=>{s=(s||'').replace(/\s*\n\s*/g,' ');if(!s.trim())return {v:s};
+    if(from==='ko'){const p=repAll(s,GL_KO);return HANGUL.test(p)?{p}:{v:p}}
+    const p=markJa(s);return JPCH.test(p)?{p}:{v:fixKo(p)}};
+  const build=tx=>{
+    const ingT=x=>{if(x.startsWith('#'))return '#'+tx(x.slice(1));const [n,a='']=x.split('|');return tx(n)+'|'+(a?tx(a):'')};
+    const out={
+      title:same('title')??tx(d.title),
+      sub:same('sub')??tx(d.sub||''),
+      ing:d.ing.map(x=>mI.has(x)?mI.get(x):ingT(x)),
+      steps:d.steps.map(x=>mS.has(x)?mS.get(x):x.startsWith('#')?'#'+tx(x.slice(1)):tx(x)),
+      tips:(d.tips||[]).map(t=>{const k=typeof t==='string'?t:JSON.stringify(t);if(mT.has(k))return mT.get(k);
+        if(typeof t==='string')return tx(t);
+        return {t:tx(t.t),l:t.l.map(x=>x.includes('|')?ingT(x):tx(x))}}),
+      mt:true};
+    if(d.main!==undefined)out.main=d.main;
+    return out;
+  };
+  const need=new Set();
+  build(s=>{const r=prep(s);if(r.p!==undefined)need.add(r.p);return ''});
+  const M=need.size?await gtxBatch([...need],from,to):new Map();
+  return build(s=>{const r=prep(s);if(r.p===undefined)return r.v;const v=M.get(r.p)??r.p;return to==='ko'?fixKo(v):v});
+}
+async function autoTranslate(id,from,prev){
+  const to=from==='ko'?'ja':'ko';
+  const r=findR(id);if(!r)return true;
+  const src=r[from];const b=RECIPES.find(x=>x.id===id);
+  const pairs=[];if(prev&&prev.S&&prev.T&&prev.T!==prev.S)pairs.push([prev.S,prev.T]);if(b)pairs.push([b[from],b[to]]);
+  try{
+    const out=await translateData(src,from,to,pairs);
+    if(JSON.stringify(findR(id)?.[from])!==JSON.stringify(src))return true; // 그 사이 또 고쳤으면 다음 번역에 맡김
+    if(b){const e=user.edits[id]||(user.edits[id]={});e[to]=out}
+    else{const c=user.custom.find(x=>x.id===id);if(!c)return true;c[from]=c[from]||src;c[to]=out}
+    if(user.trq)delete user.trq[id];
+    saveUser();SYNC.pushR(id);buildAll();
+    if(curSec!=='editor')refreshView();
+    return true;
+  }catch(e){console.warn(e);user.trq=user.trq||{};user.trq[id]=from;saveUser();return false}
+}
+let fixing=false;
+async function fixMissingTranslations(){ // 예전에 한 언어만 고친 것, 실패한 번역 다시
+  if(fixing)return;fixing=true;
+  try{
+    const jobs=[];
+    for(const c of user.custom){
+      if(c.ko&&c.ja)continue;
+      const from=c.ko?'ko':c.ja?'ja':(HANGUL.test(JSON.stringify(c.data||{}))?'ko':'ja');
+      if(!c[from])c[from]=c.data;jobs.push([c.id,from]);
+    }
+    for(const [id,e] of Object.entries(user.edits)){
+      if(e.ko&&!e.ja)jobs.push([id,'ko']);else if(e.ja&&!e.ko)jobs.push([id,'ja']);
+    }
+    for(const [id,from] of Object.entries(user.trq||{}))if(!jobs.some(j=>j[0]===id))jobs.push([id,from]);
+    for(const [id,from] of jobs)await autoTranslate(id,from);
+  }finally{fixing=false}
+}
+window.addEventListener('online',()=>fixMissingTranslations());
 document.getElementById('edSave').addEventListener('click',saveEditor);
 document.getElementById('edCancel').addEventListener('click',async()=>{
   if(ed&&ed.dirty&&!(await ask(L().discardAsk)))return;
@@ -1275,13 +1406,14 @@ const SYNC={
     this.unsubs.push(fs.onSnapshot(this.col('r'),snap=>{
       const custom=[],edits={},ids=new Set();
       snap.forEach(d=>{ids.add(d.id);const v=d.data();
-        if(v.kind==='c')custom.push({id:d.id,cat:v.cat,emoji:v.emoji,data:v.data,ts:v.ts||0});
+        if(v.kind==='c'){const c={id:d.id,cat:v.cat,emoji:v.emoji,data:v.data,ts:v.ts||0};if(v.ko)c.ko=v.ko;if(v.ja)c.ja=v.ja;custom.push(c)}
         else if(v.kind==='e'){const e={};for(const k of ['cat','emoji','ko','ja'])if(v[k]!==undefined)e[k]=v[k];edits[d.id]=e}});
       if(!this.seen.r){this.seen.r=true;
         for(const c of user.custom)if(!ids.has(c.id)){custom.push(c);this.pushR(c.id)}
         for(const id in user.edits)if(!ids.has(id)){edits[id]=user.edits[id];this.pushR(id)}}
       custom.sort((a,b)=>(a.ts||0)-(b.ts||0));
       user={...user,custom,edits};saveUser();buildAll();
+      if(!this.seen.fix){this.seen.fix=true;setTimeout(fixMissingTranslations,1500)}
       if(document.getElementById('editor').style.display!=='block')refreshView();
     },e=>this.err(e)));
     // 체크·분량
@@ -1325,7 +1457,7 @@ const SYNC={
   },
   pushR(id){if(!this.ready())return;
     const c=user.custom.find(x=>x.id===id),e=user.edits[id];
-    const p=c?this.fs.setDoc(this.ref('r',id),this.clean({kind:'c',cat:c.cat,emoji:c.emoji,data:c.data,ts:c.ts||Date.now()}))
+    const p=c?this.fs.setDoc(this.ref('r',id),this.clean({kind:'c',cat:c.cat,emoji:c.emoji,data:c.ko||c.data||c.ja,ko:c.ko,ja:c.ja,ts:c.ts||Date.now()}))
       :e?this.fs.setDoc(this.ref('r',id),this.clean({kind:'e',...e}))
       :this.fs.deleteDoc(this.ref('r',id));
     p.catch(err=>this.err(err));},
@@ -1423,6 +1555,7 @@ function route(){
 window.addEventListener('hashchange',route);
 window.addEventListener('beforeunload',e=>{if(ed&&ed.dirty&&document.getElementById('editor').style.display==='block'){e.preventDefault();e.returnValue=''}});
 applyLang();route();
+if(!(localStorage.getItem(SK)||'')){setTimeout(fixMissingTranslations,1500)}
 if(SYNC.code&&CODE_RE.test(SYNC.code))SYNC.start(SYNC.code);
 loadPhotos().then(()=>{if(cur&&document.getElementById('detail').style.display==='block')renderPhotos();else if(!cur)renderList()});
 
