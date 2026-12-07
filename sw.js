@@ -1,4 +1,4 @@
-const VERSION='recipes-v14';
+const VERSION='recipes-v15';
 const SHELL=['./','index.html','recipes.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
