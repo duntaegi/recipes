@@ -482,7 +482,7 @@ textarea.e-in{height:auto;min-height:44px;padding:10px 12px;line-height:1.45;res
 
 <script src="recipes.js"></script>
 <script>
-const APP_VER='v18';
+const APP_VER='v19';
 document.getElementById('ver').textContent=APP_VER;
 
 /* ───────── 언어 */
@@ -622,7 +622,7 @@ function amountFor(r,raw,k){
 }
 
 /* 조리 순서 속 개수(개·대·쪽…)는 재료 목록에 있는 것과 똑같을 때만 같이 바꿈 ("4등분", "2~3군데" 등은 그대로) */
-const RE_CNT=new RegExp(`(?<![\\d./~])${NUM}(?:\\s?~\\s?${NUM})?\\s?(?:개|대|쪽|알|장|팩|조각|덩어리|스쿱|통|個|本|かけ|片|枚|パック|かたまり|玉|房|束|丁|スクープ)`,'g');
+const RE_CNT=new RegExp(`(?<![\\d./~])${NUM}(?:\\s?~\\s?${NUM})?\\s?(?:개|대|쪽|알|장|팩|조각|덩어리|스쿱|통|個|本|かけ|片|枚|パック|かたまり|玉|房|束|丁|スクープ|봉지|袋|꼬집|つまみ)`,'g');
 function scaleStep(r,line,k){
   let t=normMeasure(line);
   if(Math.abs(k-1)<1e-9)return t;
