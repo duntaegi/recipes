@@ -482,7 +482,7 @@ textarea.e-in{height:auto;min-height:44px;padding:10px 12px;line-height:1.45;res
 
 <script src="recipes.js"></script>
 <script>
-const APP_VER='v17';
+const APP_VER='v18';
 document.getElementById('ver').textContent=APP_VER;
 
 /* ───────── 언어 */
@@ -619,6 +619,21 @@ function amountFor(r,raw,k){
   const mp=mainParts(r);
   if(mp&&mp.mi===raw){if(Math.abs(k-1)<1e-9)return a;const v=mp.base*k;return mp.pre+(v<1?fmtF(v):fmtExact(v))+scaleText(mp.suf,k,RE_AMT)}
   return scaleText(a,k,RE_AMT);
+}
+
+/* 조리 순서 속 개수(개·대·쪽…)는 재료 목록에 있는 것과 똑같을 때만 같이 바꿈 ("4등분", "2~3군데" 등은 그대로) */
+const RE_CNT=new RegExp(`(?<![\\d./~])${NUM}(?:\\s?~\\s?${NUM})?\\s?(?:개|대|쪽|알|장|팩|조각|덩어리|스쿱|통|個|本|かけ|片|枚|パック|かたまり|玉|房|束|丁|スクープ)`,'g');
+function scaleStep(r,line,k){
+  let t=normMeasure(line);
+  if(Math.abs(k-1)<1e-9)return t;
+  const map={};
+  R_(r).ing.forEach((l,i)=>{
+    if(l.startsWith('#'))return;
+    const from=normMeasure(l.split('|')[1]||'').match(RE_CNT);if(!from)return;
+    const to=amountFor(r,i,k).match(RE_CNT)||[];
+    from.forEach((m,j)=>{if(to[j])map[m]=to[j]});
+  });
+  return scaleText(t,k,RE_STEP).replace(RE_CNT,m=>map[m]||m);
 }
 
 /* ───────── 공통 */
@@ -831,7 +846,7 @@ function stepsHTML(r){
   R_(r).steps.forEach(line=>{
     if(line.startsWith('#')){out+=`<div class="grp">${esc(line.slice(1))}</div>`;return}
     const idx=n++;
-    out+=`<button class="row" data-k="s" data-n="${idx}"><span class="num"><b>${idx+1}</b>${CHECK}</span><span class="tx"><span class="nm"><span class="lt">${hl(scaleText(normMeasure(line),k,RE_STEP))}</span></span></span></button>`;
+    out+=`<button class="row" data-k="s" data-n="${idx}"><span class="num"><b>${idx+1}</b>${CHECK}</span><span class="tx"><span class="nm"><span class="lt">${hl(scaleStep(r,line,k))}</span></span></span></button>`;
   });
   return out;
 }
